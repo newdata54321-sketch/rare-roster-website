@@ -601,7 +601,7 @@ footer{border-top:2px solid var(--line);padding:56px 0 34px;background:#050609}
 const CONFIG = {
   // Add your verified form endpoints (e.g. https://formspree.io/f/xxxxxxx) only after creating and testing them.
   // While a value is empty the form validates but refuses to send and says so. It never fakes success.
-  endpoints: { brand: "https://script.google.com/macros/s/AKfycbzoaVKvTo3auacu_0keeWTTQYTIL6L6wFIegvgE5jWP7vzjxOTpTAOGViEGfoTVjy1t-Q/exec", creator: "https://script.google.com/macros/s/AKfycbzoaVKvTo3auacu_0keeWTTQYTIL6L6wFIegvgE5jWP7vzjxOTpTAOGViEGfoTVjy1t-Q/exec", contact: "https://script.google.com/macros/s/AKfycbzoaVKvTo3auacu_0keeWTTQYTIL6L6wFIegvgE5jWP7vzjxOTpTAOGViEGfoTVjy1t-Q/exec" },
+  endpoints: { brand: "https://rare-roster-enquiries.newdata54321.workers.dev", creator: "https://rare-roster-enquiries.newdata54321.workers.dev", contact: "https://rare-roster-enquiries.newdata54321.workers.dev" },
   // Add only verified contact details. Leave blank until the account/address/number is live.
   instagramUrl: "https://www.instagram.com/rarerosterhq?hvrq=M3F3M3BncXU1bWt3",
   instagramLabel: "@rarerosterhq",
@@ -734,8 +734,10 @@ function buildForm(key){
     const btn = document.getElementById(`${key}-submit`); btn.disabled = true; btn.textContent = "Sending";
     try{
       const data = new FormData(form); data.append("_form", def.title);
-      await fetch(url, {method:"POST", body:data, mode:"no-cors"});
-      form.reset(); say("pending", def.ok);
+      const response = await fetch(url, {method:"POST", body:data});
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || "Submission failed");
+      form.reset(); say("yes", "Thank you. Your enquiry has been received and saved successfully. Our team will review it shortly.");
     }catch(err){ say("no", "Your message was not sent. Check your connection and try again. If it keeps failing, contact us on Instagram or WhatsApp."); }
     finally{ btn.disabled = false; btn.textContent = def.cta; }
   });
