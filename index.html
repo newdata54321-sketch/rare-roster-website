@@ -525,6 +525,11 @@ form.f{display:grid;gap:20px;margin-top:26px}
 .chan a:hover{background:#0f1117}
 .chan small{color:var(--mute);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.7rem}
 .chan span{font-weight:700;overflow-wrap:anywhere}
+.chan #c-email-row{padding:14px 16px;min-width:0}
+.chan #c-email{display:block;min-width:0}
+.chan #c-email a{display:inline-flex;align-items:center;gap:9px;max-width:100%;min-width:0;font-size:clamp(.82rem,2.2vw,.96rem);line-height:1.35;letter-spacing:-.015em;overflow-wrap:anywhere;word-break:break-word}
+.chan #c-email a .inline-social{width:16px;height:16px;margin:0;vertical-align:0}
+@media(max-width:480px){.chan #c-email-row{padding:13px 14px}.chan #c-email a{font-size:.82rem;gap:7px}}
 </style>
 <section class="page" data-title="Contact | Rare Roster" hidden="" id="page-contact">
 <div class="phead lm"><div aria-hidden="true" class="dot"></div>
