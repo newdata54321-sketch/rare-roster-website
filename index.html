@@ -427,6 +427,25 @@ form.f{display:grid;gap:20px;margin-top:26px}
   .sv:nth-child(even){grid-template-columns:1fr 300px}
   .sv:nth-child(even) .ic{order:2}
 }
+
+/* Responsive service layout correction: prevent implicit grid tracks from pushing copy off-screen. */
+#page-services .svc,
+#page-services .sv{min-width:0;width:100%}
+#page-services .sv > *{min-width:0;max-width:100%}
+#page-services .sv > div:not(.ic){overflow-wrap:anywhere}
+#page-services .sv h3,
+#page-services .sv p{max-width:100%;overflow-wrap:break-word}
+#page-services .sv .btn{max-width:100%;white-space:normal}
+@media (max-width:899px){
+  #page-services .svc{grid-template-columns:minmax(0,1fr)}
+  #page-services .sv{grid-template-columns:minmax(0,1fr);width:100%;gap:22px}
+  #page-services .sv .ic{width:100%;max-width:min(100%,420px);margin-inline:0}
+  #page-services .sv > div:not(.ic){width:100%;min-width:0}
+}
+@media (min-width:900px){
+  #page-services .sv{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+  #page-services .sv:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,300px)}
+}
 </style>
 <section class="page" data-title="Services | Rare Roster" hidden="" id="page-services">
 <div class="phead"><div aria-hidden="true" class="dot"></div>
